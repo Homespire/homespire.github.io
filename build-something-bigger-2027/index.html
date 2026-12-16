@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Build Something Bigger</title>
+<title>Build the Business You Want to Run</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -48,8 +48,8 @@ button,input,textarea,select{font:inherit;color:inherit}
 /* welcome */
 .hero{padding:clamp(8px,3vh,40px) max(5vw,16px) 8px;text-align:center}
 .eyebrow{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--pink);margin:0 0 18px}
-.mega{margin:0;font-weight:900;font-size:clamp(52px,9.4vw,140px);line-height:.86;letter-spacing:-.05em;text-transform:uppercase}
-.mega span{display:block;background:linear-gradient(150deg,#fff 0%,#e9d5ff 42%,#f472b6 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.04em}
+.mega{margin:0;font-weight:900;font-size:clamp(40px,7.6vw,116px);line-height:.9;letter-spacing:-.05em;text-transform:uppercase}
+.mega span{display:block;background:linear-gradient(150deg,#fff 0%,#e9d5ff 42%,#f472b6 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.04em;text-wrap:balance}
 .subhead{margin:26px auto 0;font-weight:800;font-size:clamp(20px,2.6vw,32px);letter-spacing:-.02em;line-height:1.15}
 .subhead em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .rule{width:56px;height:2px;margin:22px auto 0;background:var(--grad);border-radius:2px}
@@ -693,8 +693,8 @@ function welcome() {
       <button type="button" class="btn ghost" data-act="reset">Start over</button></div></div>` : '';
   app.innerHTML = `<header class="top">${brand}<span class="sp"></span></header>
   <section class="hero rise"><p class="eyebrow">Homespire Home Loans \u00B7 2027</p>
-    <h1 class="mega"><span>Build</span><span>Something</span><span>Bigger</span></h1>
-    <p class="subhead">Build the Business <em>You Want to Run.</em></p><div class="rule"></div></section>
+    <h1 class="mega"><span>Build the Business</span><span>You Want to Run</span></h1>
+    <div class="rule"></div></section>
   <section class="open${media ? '' : ' solo'}">${media ? `<div class="media">${media}</div>` : ''}
     <div class="ask"><h2>${esc(MESSAGE_Q)}</h2>
       <p>${esc(MESSAGE[0])}</p>
@@ -707,7 +707,7 @@ function welcome() {
 function message() {
   ov.innerHTML = `<div class="ov" role="dialog" aria-modal="true" aria-labelledby="mh"><article class="msg rise">
     <button type="button" class="x" data-act="close" aria-label="Close message">${I.x}</button>
-    <p class="eyebrow" style="margin-bottom:10px">A message from Michael</p><h2 id="mh" tabindex="-1"><span>Build Something Bigger</span></h2>
+    <p class="eyebrow" style="margin-bottom:10px">A message from Michael</p><h2 id="mh" tabindex="-1"><span>Build the Business You Want to Run</span></h2>
     <p class="q">${esc(MESSAGE_Q)}</p>${MESSAGE.map(p => `<p>${esc(p)}</p>`).join('')}<p class="q">${esc(MESSAGE_CLOSE)}</p>
     <div class="sig"><b>Michael Rappaport</b><br>President, Homespire Home Loans</div>
     <div class="row"><button type="button" class="btn pri big" data-act="${hasDraft() ? 'go' : 'start'}">Build My Plan ${I.right}</button><button type="button" class="btn ghost" data-act="close">Close</button></div></article></div>`;
@@ -777,7 +777,7 @@ function plan() {
     <button type="button" class="btn" data-act="print">${I.print} Print / Save as PDF</button><button type="button" class="btn ghost" data-act="copy">${I.copy} Copy as text</button></div>
     <span class="need">Click any answer below to edit it in place.</span></div>
   <article class="sheet rise">
-    <header class="shead"><div><p class="t">Build Something Bigger</p><h1>My 2027 Build Plan</h1>
+    <header class="shead"><div><p class="t">Build the Business You Want to Run</p><h1>My 2027 Build Plan</h1>
       <div class="who">${esc(S.name)}${S.branch ? ' · ' + esc(S.branch) : ''} · ${esc(roleLabel())}</div></div><span class="logo">${LOGO}</span></header>
     <div class="sbody">
     ${fa ? `<div class="start">${dt ? `<div class="datebox"><div class="mo">${dt.toLocaleDateString('en-US', { month: 'short' })}</div><div class="d">${dt.getDate()}</div><div class="dw">${dt.toLocaleDateString('en-US', { weekday: 'short' })}</div></div>` : `<div class="datebox"><div class="mo">Start of</div><div class="d" style="font-size:28px">2027</div></div>`}
