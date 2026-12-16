@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>2027 Build Plans</title>
+<title>2027 Business Plans</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -23,7 +23,7 @@ button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:3px solid #c084fc;outline-offset:2px}
 .ico{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;padding:14px max(4vw,16px);background:rgba(250,248,253,.94);backdrop-filter:blur(8px);border-bottom:1px solid #eee7f6}
-.logo{width:24px;height:29px;color:var(--pur);flex:none}
+.logo{display:inline-block;width:16px;height:19px;color:var(--pur);flex:none}.logo svg{display:block;width:100%;height:100%}
 .top b{font-weight:800;font-size:15px}.top small{display:block;font-size:12px;color:var(--faint);font-weight:600}
 .sp{flex:1}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:700;cursor:pointer;color:var(--deep)}
@@ -120,7 +120,7 @@ async function load() {
 }
 
 function gate(msg = '') {
-  app.innerHTML = `<form class="gate" id="gate"><span class="logo">${LOGO}</span><h1 style="margin-top:14px">2027 Build Plans</h1>
+  app.innerHTML = `<form class="gate" id="gate"><h1>2027 Business Plans</h1>
     <p class="lede">Enter the dashboard password to see everyone’s progress and plans.</p>
     <label for="pw" style="font-weight:700;font-size:14px">Password</label><input type="password" id="pw" autocomplete="current-password" required>
     <p class="err" role="alert">${esc(msg)}</p><button class="btn pri" type="submit">${I.lock} Open dashboard</button></form>`;
@@ -206,7 +206,7 @@ function csv() {
   const lines = [head.map(q).join(',')].concat(filtered().map(r => { const s = r.summary || {}, t = s.targets || {}; return [r.name, r.branch, ROLE[r.role] || '', statusOf(r) === 'completed' ? 'Completed' : 'In progress', r.step, r.total_steps,
     t.units, t.avg, t.bps, Math.round(t.volume || 0), Math.round(t.income || 0), r.perf_done ? 'Yes' : 'No', s.toward, (s.priorities || []).map(p => p.title + ': ' + (p.action || '') + (p.date ? ' (by ' + p.date + ')' : '')).join(' | '),
     (s.agents || []).map(a => a.name).join(', '), r.created_at, r.updated_at, r.completed_at || ''].map(q).join(','); }));
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/csv' })); a.download = '2027-build-plans.csv'; a.click();
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/csv' })); a.download = '2027-business-plans.csv'; a.click();
 }
 
 document.addEventListener('click', async e => {
