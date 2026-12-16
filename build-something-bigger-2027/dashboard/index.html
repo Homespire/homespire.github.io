@@ -11,7 +11,7 @@
 <style>
 /*
 VOICE: a sales leader's review desk, calm and exact
-IDEA: the roll call for Build Something Bigger, then each person's plan on one sheet
+IDEA: the roll call for the 2027 plans, then each person's plan on one sheet
 PICTURE: status tiles and the people table, the plan opens beside it
 COLOUR and TYPE: white ground, Homespire purple ink, pink accent; Inter 900 display, Inter body
 LAYOUT: password gate, tiles, filters, table, plan drawer
@@ -144,7 +144,7 @@ function view() {
   const vol = rows.filter(r => statusOf(r) === 'completed').reduce((a, r) => a + (+(r.summary?.targets?.volume) || 0), 0);
   const branches = [...new Set(rows.map(r => r.branch).filter(Boolean))].sort();
   const list = filtered();
-  app.innerHTML = `<header class="top"><span class="logo">${LOGO}</span><div><b>Build Something Bigger</b><small>Leadership dashboard</small></div><span class="sp"></span>
+  app.innerHTML = `<header class="top"><span class="logo">${LOGO}</span><div><b>2027 Business Plans</b><small>Leadership dashboard</small></div><span class="sp"></span>
     <button class="btn" data-act="refresh">${I.refresh} Refresh</button><button class="btn hide-sm" data-act="csv">${I.dl} Export CSV</button></header>
   <main class="wrap">
     <h1>${done} of ${n} plans completed</h1>
