@@ -374,7 +374,7 @@ const MESSAGE = [
   'Perhaps it\u2019s a business that generates more consistent opportunities, a stronger presence in your market, a team of talented producers, or a more efficient way of operating that allows you to grow without sacrificing the things that matter most to you.',
   'Building the business you want to run starts with a clear picture of what that business looks like.',
   'As we look ahead to 2027, I want each of you to take a step back from the day-to-day demands of your business and think intentionally about its future. Where do you see untapped potential? What would you do differently? What could you accomplish if you set your mind to it?',
-  'We\u2019ve designed Build My Plan to help you turn those ambitions into a clear direction for the year ahead.'
+  'We\u2019ve designed Build My Plan to help you turn those ambitions into a clear direction for the year ahead. Once you know where you\u2019re headed, my team and I will be right beside you to help you get there.'
 ];
 const MESSAGE_CLOSE = 'Think boldly about what\u2019s possible. Let\u2019s build the business you want to run.';
 
@@ -700,7 +700,7 @@ function welcome() {
       <p>${esc(MESSAGE[0])}</p>
       <div id="msgmore" ${S.ui.msgOpen ? '' : 'hidden'}>${MESSAGE.slice(1).map(p => `<p>${esc(p)}</p>`).join('')}<p class="close">${esc(MESSAGE_CLOSE)}</p></div>
       <button type="button" class="link more" data-act="msgmore" aria-expanded="${!!S.ui.msgOpen}" aria-controls="msgmore">${S.ui.msgOpen ? 'Read less' : 'Read more'}</button>
-      <div class="sign"><b>Michael Rappaport</b>President, Homespire Home Loans</div>
+      <div class="sign"><b>Michael Rappaport</b>President, Homespire Mortgage</div>
       <div class="row"><button type="button" class="btn pri big" data-act="${hasDraft() ? 'go' : 'start'}">Build My Plan ${I.right}</button></div>${resume}</div></section>`;
 }
 
@@ -709,7 +709,7 @@ function message() {
     <button type="button" class="x" data-act="close" aria-label="Close message">${I.x}</button>
     <p class="eyebrow" style="margin-bottom:10px">A message from Michael</p><h2 id="mh" tabindex="-1"><span>Build the Business You Want to Run</span></h2>
     <p class="q">${esc(MESSAGE_Q)}</p>${MESSAGE.map(p => `<p>${esc(p)}</p>`).join('')}<p class="q">${esc(MESSAGE_CLOSE)}</p>
-    <div class="sig"><b>Michael Rappaport</b><br>President, Homespire Home Loans</div>
+    <div class="sig"><b>Michael Rappaport</b><br>President, Homespire Mortgage</div>
     <div class="row"><button type="button" class="btn pri big" data-act="${hasDraft() ? 'go' : 'start'}">Build My Plan ${I.right}</button><button type="button" class="btn ghost" data-act="close">Close</button></div></article></div>`;
   document.getElementById('mh').focus();
 }
